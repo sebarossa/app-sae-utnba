@@ -25,6 +25,8 @@ export type Actividad = {
   resaltados?: { icono: IconName; texto: string }[];
   estado: 'abierta' | 'cerrada';
   destacadaEnHome?: boolean;
+  /** Va en la franja de arriba del inicio, antes que todo lo demás. */
+  prioritariaEnHome?: boolean;
 
   hero: { kicker: string; titulo: string; texto: string; pills: string[]; imagen?: string };
   intro: string[];
@@ -74,6 +76,74 @@ export type Actividad = {
 };
 
 export const ACTIVIDADES: Actividad[] = [
+  {
+    slug: 'encuesta-situacion-laboral',
+    nombre: 'Encuesta de Situación Laboral y Académica',
+    area: 'Secretaría de Asuntos Estudiantiles',
+    fechaISO: '2026-12-03',
+    subtitulo: 'Relevamiento · Estudio y trabajo',
+    resumen:
+      'Queremos saber cuánto trabajan, cuánto ganan y cómo combinan el trabajo con la cursada quienes estudian en la UTN.BA.',
+    resaltados: [
+      { icono: 'reloj', texto: 'Menos de 4 minutos' },
+      { icono: 'candado', texto: '100% anónima' },
+    ],
+    estado: 'abierta',
+    destacadaEnHome: false,
+    prioritariaEnHome: true,
+
+    hero: {
+      kicker: 'Relevamiento · Estudio y trabajo',
+      titulo: '¿Estudiás y trabajás? Contanos cómo te va',
+      texto:
+        'Queremos conocer en profundidad la realidad laboral y económica de quienes estudian en UTN.BA: cuánto trabajan, cuánto ganan y cómo combinan el trabajo con la cursada.',
+      pills: ['100% anónima', 'Menos de 4 minutos'],
+    },
+
+    intro: [
+      '¡Hola! Desde la Secretaría de Asuntos Estudiantiles estamos haciendo este relevamiento para tener datos reales sobre cómo viven el estudio y el trabajo nuestros estudiantes.',
+      'Con tus respuestas vamos a poder diseñar mejores herramientas de acompañamiento. No hace falta que trabajes para responder: también nos sirve saber si estás buscando trabajo o si hoy solo estudiás.',
+    ],
+
+    datosKicker: 'Confidencialidad',
+    datosTitulo: 'Nadie sabe quién respondió',
+    datos: [
+      { clave: 'Anónima', valor: 'No pedimos mail, nombre ni legajo' },
+      { clave: 'Análisis', valor: 'Solo estadístico y con datos agregados' },
+      { clave: 'Duración', valor: 'Menos de 4 minutos' },
+      { clave: 'Resultados', valor: 'Los vamos a publicar cuando cierre la encuesta' },
+    ],
+
+    temarioKicker: 'Para qué la hacemos',
+    temarioTitulo: 'Lo que vamos a hacer con tus respuestas',
+    temario: [
+      {
+        titulo: 'Pasantías',
+        texto: 'Ampliar los convenios con empresas para que haya más y mejores oportunidades.',
+      },
+      {
+        titulo: 'Becas',
+        texto: 'Fortalecer el programa y que llegue a quienes más lo necesitan.',
+      },
+      {
+        titulo: 'Horarios',
+        texto: 'Gestionar bandas horarias de cursada acordes a quienes trabajan.',
+      },
+      {
+        titulo: 'Estudio y trabajo',
+        texto: 'Facilitar que puedas avanzar en la carrera sin dejar de trabajar.',
+      },
+    ],
+
+    inscripcion: {
+      texto:
+        '¡Gracias por tu tiempo y tu aporte a la Facultad! Si tenés compañeros de cursada, pasales el link.',
+      cta: 'Completar la encuesta',
+      url: 'https://forms.gle/T7sUwrmve981Suk1A',
+    },
+    cierreKicker: 'Anónima · Menos de 4 minutos',
+    cierreTitulo: 'Cuantas más respuestas, mejores datos.',
+  },
   {
     slug: 'cancer-de-mama',
     nombre: 'Prevención del cáncer de mama',
@@ -574,6 +644,10 @@ export const estaVigente = (a: Actividad) => a.estado === 'abierta' && vigente(a
 /** Vigentes y marcadas para el inicio, la más próxima primero. */
 export const actividadesDestacadas = () =>
   ACTIVIDADES.filter((a) => a.destacadaEnHome && estaVigente(a)).sort(porFecha);
+
+/** Lo que va arriba de todo en el inicio, antes del viaje y las actividades. */
+export const actividadesPrioritarias = () =>
+  ACTIVIDADES.filter((a) => a.prioritariaEnHome && estaVigente(a)).sort(porFecha);
 
 /** Vigentes de un área, para listarlas en su página. */
 export const actividadesDeArea = (areaSlug: string) =>
