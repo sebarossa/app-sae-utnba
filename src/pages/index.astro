@@ -23,6 +23,30 @@ const beneficios = beneficiosDestacados();
 ---
 
 <Base title="SAE UTN.BA — Servicios para estudiantes">
+  <!-- ── HERO ─────────────────────────────── -->
+  <section class="hero">
+    <p class="hero__kicker">Secretaría de Asuntos Estudiantiles</p>
+    <h1 class="hero__titulo">Estudiar acá<br />es más que cursar.</h1>
+    <p class="hero__bajada">
+      Salud, becas, deportes, intercambios, biblioteca y acompañamiento. Todo lo que la SAE pone a
+      disposición de los estudiantes de la UTN.BA, en un solo lugar.
+    </p>
+
+    <div class="hero__pills">
+      <span class="pill pill--rojo">Sede Medrano</span>
+      <span class="pill pill--dorado">Sede Campus</span>
+    </div>
+
+    <div class="hero__acciones">
+      <a class="btn btn--primario hero__cta" href="/deportes">
+        Ver la oferta deportiva
+        <Icon name="flecha" size={16} />
+      </a>
+    </div>
+  </section>
+
+  <div class="franja"></div>
+
   <!-- ── LO PRIORITARIO ───────────────────── -->
   {
     prioritarias.map((a) => (
@@ -48,30 +72,6 @@ const beneficios = beneficiosDestacados();
       </a>
     ))
   }
-
-  <!-- ── HERO ─────────────────────────────── -->
-  <section class="hero">
-    <p class="hero__kicker">Secretaría de Asuntos Estudiantiles</p>
-    <h1 class="hero__titulo">Estudiar acá<br />es más que cursar.</h1>
-    <p class="hero__bajada">
-      Salud, becas, deportes, intercambios, biblioteca y acompañamiento. Todo lo que la SAE pone a
-      disposición de los estudiantes de la UTN.BA, en un solo lugar.
-    </p>
-
-    <div class="hero__pills">
-      <span class="pill pill--rojo">Sede Medrano</span>
-      <span class="pill pill--dorado">Sede Campus</span>
-    </div>
-
-    <div class="hero__acciones">
-      <a class="btn btn--primario hero__cta" href="/deportes">
-        Ver la oferta deportiva
-        <Icon name="flecha" size={16} />
-      </a>
-    </div>
-  </section>
-
-  <div class="franja"></div>
 
   <!-- ── VIAJE DESTACADO ──────────────────── -->
   {
@@ -222,7 +222,7 @@ const beneficios = beneficiosDestacados();
 </Base>
 
 <style>
-  /* Va entre la barra roja y el hero oscuro: claro, para cortar contra los dos. */
+  /* Va debajo del hero oscuro: claro, para que se despegue de él. */
   .urgente {
     display: block;
     background: var(--dorado-tenue);
