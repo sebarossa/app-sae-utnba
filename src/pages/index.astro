@@ -31,18 +31,6 @@ const beneficios = beneficiosDestacados();
       Salud, becas, deportes, intercambios, biblioteca y acompañamiento. Todo lo que la SAE pone a
       disposición de los estudiantes de la UTN.BA, en un solo lugar.
     </p>
-
-    <div class="hero__pills">
-      <span class="pill pill--rojo">Sede Medrano</span>
-      <span class="pill pill--dorado">Sede Campus</span>
-    </div>
-
-    <div class="hero__acciones">
-      <a class="btn btn--primario hero__cta" href="/deportes">
-        Ver la oferta deportiva
-        <Icon name="flecha" size={16} />
-      </a>
-    </div>
   </section>
 
   <div class="franja"></div>
@@ -339,11 +327,6 @@ const beneficios = beneficiosDestacados();
     margin-bottom: 16px;
   }
 
-  .hero__acciones {
-    display: grid;
-    gap: 10px;
-    margin-top: 26px;
-  }
 
   .hero__titulo {
     font-size: 34px;
@@ -360,18 +343,7 @@ const beneficios = beneficiosDestacados();
     color: #c9cfe0;
   }
 
-  .hero__pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 22px;
-  }
 
-  .hero__cta {
-    text-transform: none;
-    letter-spacing: 0.01em;
-    font-size: 15px;
-  }
 
   /* ── Viaje destacado ── */
   .destacado {
@@ -760,10 +732,6 @@ const beneficios = beneficiosDestacados();
     }
     .hero__titulo {
       font-size: 44px;
-    }
-    .hero__acciones {
-      grid-auto-flow: column;
-      justify-content: start;
     }
     .grilla {
       grid-template-columns: 1fr 1fr;
