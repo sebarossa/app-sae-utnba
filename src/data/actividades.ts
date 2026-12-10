@@ -77,6 +77,87 @@ export type Actividad = {
 
 export const ACTIVIDADES: Actividad[] = [
   {
+    slug: 'taller-ansiedad-frustracion',
+    nombre: 'Ansiedad y frustración',
+    area: 'Salud',
+    areaSlug: 'salud',
+    fechaISO: '2026-12-14',
+    venceISO: '2026-12-14',
+    subtitulo: 'Salud mental · Taller gratuito',
+    resumen:
+      'Un espacio para frenar un rato antes de los finales, entender la ansiedad y llevarte herramientas concretas para manejarla.',
+    cuando: 'Lunes 14 de diciembre · 18:30 h',
+    donde: 'Medrano, Aula 506 · y online',
+    estado: 'abierta',
+    destacadaEnHome: true,
+
+    hero: {
+      kicker: 'Taller teórico-práctico · Gratuito',
+      titulo: 'Ansiedad y frustración',
+      texto:
+        'En el contexto universitario: entender lo que nos pasa. Un taller abierto a toda la Facultad, presencial en Medrano o por Zoom.',
+      pills: ['Lun 14/12 · 18:30 h', 'Medrano · Aula 506', '+ Online por Zoom'],
+    },
+
+    intro: [
+      'El fin de año viene cargado de balances, exámenes y entregas. Si sentís que la presión te está ganando, desde la Secretaría de Asuntos Estudiantiles proponemos un espacio para frenar un rato, escuchar, entender lo que nos pasa y llevarnos herramientas concretas para manejarlo mejor.',
+      'El taller está abierto a estudiantes, docentes y nodocentes de toda la Facultad.',
+    ],
+
+    datosKicker: 'Modalidad híbrida',
+    datosTitulo: 'Vení o seguilo online',
+    datos: [
+      { clave: 'Día', valor: 'Lunes 14 de diciembre' },
+      { clave: 'Hora', valor: '18:30 h · dura una hora y media' },
+      { clave: 'Presencial', valor: 'Sede Medrano, Aula 506 · con merienda' },
+      { clave: 'Online', valor: 'Por Zoom. El link te llega por mail si te inscribís' },
+      { clave: 'Entrada', valor: 'Gratis, con inscripción previa' },
+      { clave: 'Abierto a', valor: 'Estudiantes, docentes y nodocentes' },
+      { clave: 'Llevá', valor: 'A voluntad, un alimento no perecedero para las acciones solidarias' },
+    ],
+
+    temarioKicker: 'El taller',
+    temarioTitulo: 'Qué vamos a trabajar',
+    temario: [
+      {
+        titulo: 'Salud mental en la universidad',
+        texto:
+          'Qué muestran los datos sobre ansiedad y depresión en jóvenes que llegan a estudios superiores, y qué son el TDAH y el TEA.',
+      },
+      {
+        titulo: 'Ansiedad ante los exámenes',
+        texto:
+          'Cómo se arma la respuesta de ansiedad, qué pensamientos la alimentan y qué hacer con la frustración cuando algo no sale como esperábamos.',
+      },
+      {
+        titulo: 'Práctica guiada',
+        texto:
+          'Técnicas de regulación emocional: respiración controlada y consciente. Reestructuración cognitiva.',
+      },
+      {
+        titulo: 'Recursos para pedir ayuda',
+        texto: 'Líneas y servicios públicos de atención, y por qué es importante consultar a tiempo.',
+      },
+    ],
+    temarioNota: 'Compartir lo que te pasa durante los ejercicios es siempre voluntario.',
+
+    disertanteKicker: 'Quién lo dicta',
+    disertante: {
+      nombre: 'Lic. Alejandro Masin',
+      texto:
+        'Psicólogo clínico recibido en la UBA, trabaja en un equipo de terapia cognitivo-conductual y tiene un máster en terapias conductuales para niños, adolescentes y adultos. Es ayudante de Metodología de la Investigación en la Facultad de Psicología de la UBA e investiga en el cruce entre neurociencias, psicología e inteligencia artificial en la Universidad de la Defensa Nacional y en Exactas. En 2025 recibió un premio por su trabajo sobre primeros auxilios psicológicos en rescatistas.',
+    },
+
+    inscripcion: {
+      texto:
+        'Es gratis. Si no podés venir en persona, inscribite igual y te mandamos el link de Zoom.',
+      cta: 'Inscribirme al taller',
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSeDDpW70xQaaU2qg-pU-lQx_dm__-ygJMWiMlzafVH8pIRfnA/viewform?usp=header',
+    },
+    cierreKicker: 'Lunes 14 de diciembre · 18:30 h',
+    cierreTitulo: 'Te esperamos el lunes 14.',
+  },
+  {
     slug: 'encuesta-situacion-laboral',
     nombre: 'Encuesta de Situación Laboral y Académica',
     area: 'Secretaría de Asuntos Estudiantiles',
