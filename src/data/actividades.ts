@@ -110,7 +110,7 @@ export const ACTIVIDADES: Actividad[] = [
       { clave: 'Día', valor: 'Lunes 14 de diciembre' },
       { clave: 'Hora', valor: '18:30 h · dura una hora y media' },
       { clave: 'Presencial', valor: 'Sede Medrano, Aula 506 · con merienda' },
-      { clave: 'Online', valor: 'Por Zoom. El link te llega por mail si te inscribís' },
+      { clave: 'Online', valor: 'Por Zoom · ID 849 1541 2103, código 827274' },
       { clave: 'Entrada', valor: 'Gratis, con inscripción previa' },
       { clave: 'Abierto a', valor: 'Estudiantes, docentes y nodocentes' },
       { clave: 'Llevá', valor: 'A voluntad, un alimento no perecedero para las acciones solidarias' },
@@ -148,9 +148,19 @@ export const ACTIVIDADES: Actividad[] = [
         'Psicólogo clínico recibido en la UBA, trabaja en un equipo de terapia cognitivo-conductual y tiene un máster en terapias conductuales para niños, adolescentes y adultos. Es ayudante de Metodología de la Investigación en la Facultad de Psicología de la UBA e investiga en el cruce entre neurociencias, psicología e inteligencia artificial en la Universidad de la Defensa Nacional y en Exactas. En 2025 recibió un premio por su trabajo sobre primeros auxilios psicológicos en rescatistas.',
     },
 
+    enlace: {
+      kicker: 'Si no podés venir',
+      titulo: 'Seguilo por Zoom',
+      texto:
+        'Entrá a las 18:30 desde acá; conviene conectarse unos minutos antes. Si el botón no te abre, buscá la reunión 849 1541 2103 con el código 827274.',
+      cta: 'Entrar al Zoom',
+      url: 'https://us06web.zoom.us/j/84915412103?pwd=cijiXEUYLaq5icyHvXB2w4g2b1XuiT.1',
+      venceISO: '2026-12-14',
+    },
+
     inscripcion: {
       texto:
-        'Es gratis. Si no podés venir en persona, inscribite igual y te mandamos el link de Zoom.',
+        'Es gratis. Si venís al aula, inscribite para que sepamos cuántos somos; si lo seguís por Zoom, el link está acá arriba.',
       cta: 'Inscribirme al taller',
       url: 'https://docs.google.com/forms/d/e/1FAIpQLSeDDpW70xQaaU2qg-pU-lQx_dm__-ygJMWiMlzafVH8pIRfnA/viewform?usp=header',
     },
