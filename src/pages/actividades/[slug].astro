@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Desplegables from '../../components/Desplegables.astro';
 import { ACTIVIDADES, estaVigente, jornadasVigentes } from '../../data/actividades';
+import { vigente as noVencio } from '../../lib/fechas';
 
 export function getStaticPaths() {
   return ACTIVIDADES.map((actividad) => ({ params: { slug: actividad.slug }, props: { actividad } }));
@@ -13,6 +14,9 @@ const { actividad } = Astro.props;
 // lo dice y no ofrece inscripción.
 const vigente = estaVigente(actividad);
 const jornadas = jornadasVigentes(actividad);
+// Un enlace a una sala de Zoom o a otra pieza también caduca: mejor que no
+// se publique vencido, y no solo que el navegador lo borre.
+const enlace = actividad.enlace && noVencio(actividad.enlace.venceISO) ? actividad.enlace : null;
 ---
 
 <Base
@@ -213,20 +217,20 @@ const jornadas = jornadasVigentes(actividad);
 
   <!-- ── ENLACE RELACIONADO ───────────────── -->
   {
-    actividad.enlace && (
+    enlace && (
       <div class="wrap">
         <a
           class="relacionado"
-          href={actividad.enlace.url}
-          data-vence={actividad.enlace.venceISO}
-          target={actividad.enlace.url.startsWith('http') ? '_blank' : undefined}
-          rel={actividad.enlace.url.startsWith('http') ? 'noopener' : undefined}
+          href={enlace.url}
+          data-vence={enlace.venceISO}
+          target={enlace.url.startsWith('http') ? '_blank' : undefined}
+          rel={enlace.url.startsWith('http') ? 'noopener' : undefined}
         >
-          <span class="relacionado__kicker">{actividad.enlace.kicker}</span>
-          <span class="relacionado__titulo">{actividad.enlace.titulo}</span>
-          <span class="relacionado__texto">{actividad.enlace.texto}</span>
+          <span class="relacionado__kicker">{enlace.kicker}</span>
+          <span class="relacionado__titulo">{enlace.titulo}</span>
+          <span class="relacionado__texto">{enlace.texto}</span>
           <span class="relacionado__ir">
-            {actividad.enlace.cta}
+            {enlace.cta}
             <Icon name="flecha" size={15} />
           </span>
         </a>
