@@ -90,10 +90,28 @@ const nav = [
               />
             ) : (
               <span class="barra__sec">
-                Secretaría de<br />Asuntos Estudiantiles
+                Secretaría de <br />Asuntos Estudiantiles
               </span>
             )
           }
+
+          <!-- Reemplaza a la barra inferior cuando hay pantalla de sobra. -->
+          <nav class="barra__nav" aria-label="Navegación principal">
+            {
+              nav.map((item) => {
+                const activo = item.href === '/' ? ruta === '/' : ruta.startsWith(item.href);
+                return (
+                  <a
+                    href={item.href}
+                    class:list={['barra__enlace', { activo }]}
+                    aria-current={activo ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })
+            }
+          </nav>
         </div>
       </header>
       <div class="franja"></div>
@@ -292,6 +310,93 @@ const nav = [
 
       .nav-inferior__item:active {
         color: var(--rojo);
+      }
+
+      /* ── Navegación del encabezado (solo escritorio) ── */
+
+      .barra__nav {
+        display: none;
+        gap: 4px;
+        margin-left: auto;
+      }
+
+      .barra__enlace {
+        display: inline-flex;
+        align-items: center;
+        border-radius: var(--r-full);
+        padding: 9px 15px;
+        font-family: var(--titulo);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      @media (hover: hover) {
+        .barra__enlace:hover {
+          background: rgba(255, 255, 255, 0.16);
+          color: #fff;
+        }
+      }
+
+      .barra__enlace.activo {
+        background: #fff;
+        color: var(--rojo);
+      }
+
+      /* ── Pantallas grandes ── */
+
+      @media (min-width: 700px) {
+        .barra {
+          padding-inline: var(--borde);
+        }
+      }
+
+      @media (min-width: 900px) {
+        .barra {
+          padding-block: calc(env(safe-area-inset-top, 0px) + 14px) 14px;
+        }
+
+        .barra__fila {
+          justify-content: flex-start;
+          gap: 16px;
+          min-height: 40px;
+        }
+
+        .barra__logo {
+          height: 36px;
+        }
+
+        /* Ya no hace falta centrarlo: la fila tiene lugar para todo. */
+        .barra__logo--centro {
+          position: static;
+          transform: none;
+          height: 30px;
+        }
+
+        .barra__sec {
+          text-align: left;
+          padding-left: 16px;
+          border-left: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .barra__sec br {
+          display: none;
+        }
+
+        .barra__nav {
+          display: flex;
+        }
+
+        .nav-inferior {
+          display: none;
+        }
+
+        .pie {
+          padding-block: 36px 36px;
+        }
       }
     </style>
   </body>

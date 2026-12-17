@@ -387,7 +387,8 @@ const sedesPrincipales = [SEDES.medrano, SEDES.campus];
       height: 880px;
     }
     .cabecera {
-      padding: 48px 24px 42px;
+      padding-block: 48px 42px;
+      padding-inline: var(--borde);
     }
     .cabecera__titulo {
       font-size: 42px;
@@ -398,6 +399,15 @@ const sedesPrincipales = [SEDES.medrano, SEDES.campus];
     .destacado__btn {
       display: inline-flex;
       width: auto;
+    }
+  }
+  @media (min-width: 900px) {
+    .cabecera__desc {
+      max-width: 44rem;
+    }
+    .areas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
     }
   }
 </style>

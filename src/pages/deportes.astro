@@ -498,7 +498,8 @@ const grupos = [...new Set(DEPORTES.map((d) => d.grupo))];
 
   @media (min-width: 520px) {
     .cabecera {
-      padding: 48px 24px 42px;
+      padding-block: 48px 42px;
+      padding-inline: var(--borde);
     }
     .cabecera__titulo {
       font-size: 42px;
@@ -506,9 +507,27 @@ const grupos = [...new Set(DEPORTES.map((d) => d.grupo))];
     .grupo__lista {
       grid-template-columns: 1fr 1fr;
     }
+    .filtro__scroll {
+      padding-inline: var(--borde);
+    }
+    .volver {
+      padding-inline: var(--borde);
+    }
     .volver .btn {
       display: inline-flex;
       width: auto;
+    }
+  }
+  @media (min-width: 900px) {
+    /* El encabezado es más alto en escritorio: el filtro se pega debajo. */
+    .filtro {
+      top: calc(env(safe-area-inset-top, 0px) + 68px);
+    }
+    .cabecera__desc {
+      max-width: 44rem;
+    }
+    .grupo__lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

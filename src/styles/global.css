@@ -32,6 +32,13 @@
   --sombra-lg: 0 12px 40px rgba(17, 24, 39, 0.14);
 
   --ancho: 640px;
+  /* Margen lateral del contenido. Crece con la pantalla. */
+  --sangria: 20px;
+  /*
+     Para las bandas que van de borde a borde (cabeceras, hero, barra): deja su
+     contenido alineado con la columna de .wrap, sea cual sea el ancho del monitor.
+  */
+  --borde: calc(max(0px, (100% - var(--ancho)) / 2) + var(--sangria));
   --nav-h: 62px;
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
@@ -111,7 +118,7 @@ button {
   width: 100%;
   max-width: var(--ancho);
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: var(--sangria);
 }
 
 .seccion {
@@ -124,6 +131,64 @@ button {
   background: var(--blanco);
   min-height: 100vh;
   box-shadow: 0 0 48px rgba(17, 24, 39, 0.08);
+}
+
+/* ── Pantallas grandes ──────────────────────── */
+
+/*
+   De acá para arriba el panel blanco ocupa toda la pantalla: se va el marco
+   gris de los costados y las bandas de color llegan a los dos bordes. El
+   contenido sigue en una columna centrada, que se ensancha por tramos.
+*/
+@media (min-width: 700px) {
+  :root {
+    --ancho: 720px;
+    --sangria: 24px;
+  }
+
+  body {
+    background: var(--blanco);
+  }
+
+  .app {
+    max-width: none;
+    box-shadow: none;
+  }
+
+  .nav-inferior {
+    max-width: none;
+  }
+
+  /* Un botón de un metro de ancho ya no se lee como botón. */
+  .btn--bloque {
+    display: inline-flex;
+    width: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --ancho: 1000px;
+    --sangria: 32px;
+  }
+
+  /* En escritorio la navegación pasa al encabezado. */
+  body {
+    padding-bottom: 0;
+  }
+
+  /* Que la bajada de cada sección no se estire a lo ancho de un monitor. */
+  .seccion > .bajada,
+  .seccion > .titulo-seccion {
+    max-width: 44rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --ancho: 1160px;
+    --sangria: 40px;
+  }
 }
 
 /* ── Etiquetas y títulos ────────────────────── */

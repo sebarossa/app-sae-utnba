@@ -458,7 +458,8 @@ const pasos = [
 
   @media (min-width: 520px) {
     .cabecera {
-      padding: 48px 24px 42px;
+      padding-block: 48px 42px;
+      padding-inline: var(--borde);
     }
     .cabecera__titulo {
       font-size: 42px;
@@ -466,6 +467,11 @@ const pasos = [
     .bolsa__btn {
       display: inline-flex;
       width: auto;
+    }
+  }
+  @media (min-width: 900px) {
+    .cabecera__desc {
+      max-width: 44rem;
     }
   }
 </style>

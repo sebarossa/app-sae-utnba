@@ -61,68 +61,56 @@ const beneficios = beneficiosDestacados();
     ))
   }
 
-  <!-- ── VIAJE DESTACADO ──────────────────── -->
+  <!-- ── DESTACADOS: viaje, actividades y convenios ── -->
   {
-    viaje && (
-      <section class="wrap">
-        <a class="destacado" href={`/viajes/${viaje.slug}`}>
-          <span class="destacado__etiqueta">
-            <span class="destacado__punto" aria-hidden="true" />
-            Viajes y eventos · Inscripción abierta
-          </span>
-          <span class="destacado__nombre">{viaje.nombre}</span>
-          <span class="destacado__resumen">{viaje.resumen}</span>
-          <span class="destacado__datos">
-            <span class="destacado__dato">
-              <Icon name="reloj" size={14} />
-              {viaje.cuando}
+    (viaje || actividades.length > 0 || beneficios.length > 0) && (
+      <section class="wrap destacados" data-vacia>
+        {viaje && (
+          <a class="destacado" href={`/viajes/${viaje.slug}`}>
+            <span class="destacado__etiqueta">
+              <span class="destacado__punto" aria-hidden="true" />
+              Viajes y eventos · Inscripción abierta
             </span>
-            <span class="destacado__dato">
-              <Icon name="pin" size={14} />
-              {viaje.donde}
-            </span>
-          </span>
-          {viaje.cierre && <span class="destacado__cierre">{viaje.cierre}</span>}
-          <span class="destacado__ir">
-            Ver la convocatoria
-            <Icon name="flecha" size={15} />
-          </span>
-        </a>
-      </section>
-    )
-  }
-
-  <!-- ── ACTIVIDAD DESTACADA ──────────────── -->
-  {
-    actividades.length > 0 && (
-      <section class="wrap" data-vacia>
-        {actividades.map((actividad) => (
-        <a class="actividad" href={`/actividades/${actividad.slug}`} data-vence={actividad.venceISO}>
-          <span class="actividad__etiqueta">{actividad.subtitulo}</span>
-          <span class="actividad__nombre">{actividad.nombre}</span>
-          <span class="actividad__resumen">{actividad.resumen}</span>
-          <span class="actividad__datos">
-            {resaltadosDe(actividad).map((r) => (
-              <span class="actividad__dato">
-                <Icon name={r.icono} size={14} />
-                {r.texto}
+            <span class="destacado__nombre">{viaje.nombre}</span>
+            <span class="destacado__resumen">{viaje.resumen}</span>
+            <span class="destacado__datos">
+              <span class="destacado__dato">
+                <Icon name="reloj" size={14} />
+                {viaje.cuando}
               </span>
-            ))}
-          </span>
-          <span class="actividad__ir">
-            Ver la actividad
-            <Icon name="flecha" size={15} />
-          </span>
-        </a>
-        ))}
-      </section>
-    )
-  }
+              <span class="destacado__dato">
+                <Icon name="pin" size={14} />
+                {viaje.donde}
+              </span>
+            </span>
+            {viaje.cierre && <span class="destacado__cierre">{viaje.cierre}</span>}
+            <span class="destacado__ir">
+              Ver la convocatoria
+              <Icon name="flecha" size={15} />
+            </span>
+          </a>
+        )}
 
-  <!-- ── BENEFICIOS ───────────────────────── -->
-  {
-    beneficios.length > 0 && (
-      <section class="wrap" data-vacia>
+        {actividades.map((actividad) => (
+          <a class="actividad" href={`/actividades/${actividad.slug}`} data-vence={actividad.venceISO}>
+            <span class="actividad__etiqueta">{actividad.subtitulo}</span>
+            <span class="actividad__nombre">{actividad.nombre}</span>
+            <span class="actividad__resumen">{actividad.resumen}</span>
+            <span class="actividad__datos">
+              {resaltadosDe(actividad).map((r) => (
+                <span class="actividad__dato">
+                  <Icon name={r.icono} size={14} />
+                  {r.texto}
+                </span>
+              ))}
+            </span>
+            <span class="actividad__ir">
+              Ver la actividad
+              <Icon name="flecha" size={15} />
+            </span>
+          </a>
+        ))}
+
         {beneficios.map((b) => (
           <a class="beneficio" href={`/beneficios/${b.slug}`} data-vence={b.venceISO}>
             <span class="beneficio__etiqueta">Convenio · {b.rubro}</span>
@@ -345,10 +333,17 @@ const beneficios = beneficiosDestacados();
 
 
 
+  /* Las tarjetas destacadas: apiladas en el celular, en columnas en el monitor. */
+  .destacados {
+    display: grid;
+    gap: 12px;
+    align-items: start;
+    padding-top: 24px;
+  }
+
   /* ── Viaje destacado ── */
   .destacado {
     display: block;
-    margin-top: 24px;
     padding: 22px 20px 24px;
     background: var(--tinta);
     border-radius: var(--r-lg);
@@ -464,7 +459,6 @@ const beneficios = beneficiosDestacados();
   /* ── Actividad destacada ── */
   .actividad {
     display: block;
-    margin-top: 12px;
     padding: 20px 18px 22px;
     background: var(--blanco);
     border: 1px solid var(--linea);
@@ -557,7 +551,6 @@ const beneficios = beneficiosDestacados();
   /* ── Beneficio destacado ── */
   .beneficio {
     display: block;
-    margin-top: 12px;
     padding: 18px 16px 20px;
     background: var(--blanco);
     border: 1px solid var(--linea);
@@ -728,7 +721,16 @@ const beneficios = beneficiosDestacados();
   @media (min-width: 520px) {
 
     .hero {
-      padding: 56px 24px 48px;
+      padding-block: 56px 48px;
+      padding-inline: var(--borde);
+    }
+    .urgente {
+      padding-block: 26px 24px;
+      padding-inline: var(--borde);
+    }
+    .cierre .btn {
+      display: inline-flex;
+      width: auto;
     }
     .hero__titulo {
       font-size: 44px;
@@ -802,5 +804,46 @@ const beneficios = beneficiosDestacados();
 
   .red :global(svg) {
     color: var(--rojo);
+  }
+  /* ── Pantallas grandes ─────────────────── */
+  @media (min-width: 900px) {
+    .hero {
+      padding-block: 76px 64px;
+    }
+    .hero__bajada {
+      max-width: 44rem;
+    }
+    .urgente__resumen {
+      max-width: 44rem;
+    }
+    .destacados {
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      padding-top: 28px;
+    }
+    /* Con una o dos tarjetas, repartir en tres columnas las dejaría perdidas. */
+    .destacados:has(> :last-child:nth-child(1)) {
+      grid-template-columns: minmax(0, 560px);
+    }
+    .destacados:has(> :last-child:nth-child(2)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .avisos {
+      grid-template-columns: 1fr 1fr;
+    }
+    .grilla {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cierre__titulo,
+    .cierre__bajada {
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero__titulo {
+      font-size: 54px;
+    }
   }
 </style>

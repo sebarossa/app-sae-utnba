@@ -498,7 +498,8 @@ const { beneficio: b } = Astro.props;
 
   @media (min-width: 520px) {
     .cabecera {
-      padding: 44px 24px 42px;
+      padding-block: 44px 42px;
+      padding-inline: var(--borde);
     }
     .cabecera__titulo {
       font-size: 38px;
@@ -506,6 +507,20 @@ const { beneficio: b } = Astro.props;
     .sumarte__btn {
       display: inline-flex;
       width: auto;
+    }
+  }
+  @media (min-width: 900px) {
+    /* Que la foto no se estire a todo lo ancho de un monitor grande. */
+    .foto {
+      max-height: 440px;
+      object-fit: cover;
+    }
+    .cabecera__desc {
+      max-width: 44rem;
+    }
+    .grilla {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 28px;
     }
   }
 </style>

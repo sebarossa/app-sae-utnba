@@ -433,10 +433,23 @@ const actividades = actividadesDeArea(area.slug);
 
   @media (min-width: 520px) {
     .cabecera {
-      padding: 46px 24px 42px;
+      padding-block: 46px 42px;
+      padding-inline: var(--borde);
     }
     .cabecera__titulo {
       font-size: 38px;
+    }
+    .volver {
+      padding-inline: var(--borde);
+    }
+  }
+  @media (min-width: 900px) {
+    .cabecera__desc {
+      max-width: 44rem;
+    }
+    .actividades__lista {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
     }
   }
 </style>

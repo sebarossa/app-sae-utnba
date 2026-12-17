@@ -209,10 +209,20 @@ import { SAE } from '../../data/areas';
 
   @media (min-width: 520px) {
     .cabecera {
-      padding: 48px 24px 42px;
+      padding-block: 48px 42px;
+      padding-inline: var(--borde);
     }
     .cabecera__titulo {
       font-size: 40px;
+    }
+  }
+  @media (min-width: 900px) {
+    .cabecera__desc {
+      max-width: 44rem;
+    }
+    .beneficios {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
     }
   }
 </style>
