@@ -498,6 +498,7 @@ export const ACTIVIDADES: Actividad[] = [
     area: 'Salud',
     areaSlug: 'salud',
     fechaISO: '2026-10-10',
+    venceISO: '2026-10-10',
     subtitulo: 'Bienestar · Encuesta anónima',
     resumen:
       'Cinco minutos, sin dar tu nombre. Lo que respondas nos sirve para entender cómo está la comunidad y acompañar mejor.',
@@ -505,7 +506,7 @@ export const ACTIVIDADES: Actividad[] = [
       { icono: 'reloj', texto: '5 minutos' },
       { icono: 'candado', texto: '100% anónima' },
     ],
-    estado: 'abierta',
+    estado: 'cerrada',
     destacadaEnHome: false,
 
     hero: {

@@ -92,6 +92,14 @@ export const AREAS: Area[] = [
     resumen: 'Consultorio médico, nutrición y consultoría psicológica.',
     descripcion:
       'Ofrece a la comunidad universitaria servicios médicos promoviendo el cuidado de la salud y el bienestar.',
+    enlace: {
+      kicker: 'Salud mental · Guardala',
+      titulo: 'Líneas de ayuda gratuitas',
+      texto:
+        'Teléfonos de atención pública en crisis, salud mental y toxicología, en la Ciudad y la Provincia. Gratuitos y confidenciales, para vos o para quien lo necesite.',
+      cta: 'Ver los teléfonos',
+      url: '/lineas-de-ayuda',
+    },
     serviciosTitulo: 'Servicios',
     servicios: [
       {

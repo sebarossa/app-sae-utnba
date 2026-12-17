@@ -1,0 +1,378 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { EMERGENCIA, INTRO, GRUPOS } from '../data/lineas';
+---
+
+<Base
+  title="Líneas de ayuda gratuitas — SAE UTN.BA"
+  description="Teléfonos gratuitos de salud mental, crisis y toxicología en CABA y Provincia de Buenos Aires. Guardalos."
+  volverA="/areas/salud"
+  volverTexto="Salud"
+>
+  <section class="cabecera">
+    <p class="cabecera__kicker">Guía de recursos · Guardala</p>
+    <h1 class="cabecera__titulo">Líneas de ayuda gratuitas</h1>
+    <p class="cabecera__desc">
+      Salud mental, consumos problemáticos y toxicología. Pedir ayuda es fortaleza: no tenés que
+      atravesarlo en soledad.
+    </p>
+    <div class="cabecera__pills">
+      <span class="pill pill--rojo">Atención gratuita</span>
+      <span class="pill pill--dorado">CABA y Provincia</span>
+    </div>
+  </section>
+
+  <div class="franja"></div>
+
+  <!-- ── EMERGENCIA ───────────────────────── -->
+  <section class="urgencia">
+    <div class="wrap">
+      <p class="urgencia__kicker">{EMERGENCIA.kicker}</p>
+      <h2 class="urgencia__titulo">{EMERGENCIA.titulo}</h2>
+      <p class="urgencia__texto">{EMERGENCIA.texto}</p>
+      <div class="urgencia__botones">
+        {
+          EMERGENCIA.numeros.map((n) => (
+            <a class="urgencia__btn" href={`tel:${n.marcar}`}>
+              <Icon name="tel" size={20} />
+              <span class="urgencia__num">{n.numero}</span>
+              <span class="urgencia__donde">{n.donde}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap seccion">
+    {INTRO.map((p) => <p class="intro">{p}</p>)}
+
+    {
+      GRUPOS.map((grupo) => (
+        <section class="grupo">
+          <p class="kicker">{grupo.kicker}</p>
+          <h2 class="titulo-seccion">{grupo.titulo}</h2>
+
+          {grupo.bloques.map((bloque) => (
+            <div class="bloque">
+              {bloque.titulo && <p class="bloque__titulo">{bloque.titulo}</p>}
+              <ul class="lineas">
+                {bloque.lineas.map((linea) => (
+                  <li class:list={['linea', `linea--${linea.acento}`]}>
+                    <p class="linea__nombre">{linea.nombre}</p>
+                    <ul class="telefonos">
+                      {linea.telefonos.map((t) => (
+                        <li>
+                          <a class="telefono" href={`tel:${t.marcar}`}>
+                            <Icon name="tel" size={15} />
+                            <span class="telefono__num">{t.numero}</span>
+                          </a>
+                          {t.nota && <span class="telefono__nota">{t.nota}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                    {linea.nota && <p class="linea__nota">{linea.nota}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="cierre">
+    <div class="wrap">
+      <p class="kicker">La SAE</p>
+      <h2 class="cierre__titulo">Estamos para acompañarte.</h2>
+      <p class="cierre__bajada">
+        Si necesitás orientación o querés conversar, acercate a la Oficina 323 de la Sede Medrano,
+        o escribinos. En el área de Salud también hay consultoría psicológica con turno.
+      </p>
+      <a class="btn btn--primario btn--bloque" href="/areas/salud">Ver el área de Salud</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cabecera {
+    background: var(--tinta);
+    color: #fff;
+    padding: 36px 20px 32px;
+  }
+
+  .cabecera__kicker {
+    font-family: var(--titulo);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 14px;
+  }
+
+  .cabecera__titulo {
+    font-size: 34px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.03em;
+  }
+
+  .cabecera__desc {
+    margin-top: 13px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #c9cfe0;
+  }
+
+  .cabecera__pills {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* ── Emergencia ── */
+  .urgencia {
+    background: var(--rojo);
+    color: #fff;
+    padding-block: 30px 32px;
+  }
+
+  .urgencia__kicker {
+    font-family: var(--titulo);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .urgencia__titulo {
+    margin-top: 10px;
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .urgencia__texto {
+    margin-top: 10px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 44rem;
+  }
+
+  .urgencia__botones {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .urgencia__btn {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: var(--r-sm);
+    background: #fff;
+    color: var(--rojo);
+    transition: transform 0.15s ease;
+  }
+
+  .urgencia__btn:active {
+    transform: scale(0.99);
+  }
+
+  .urgencia__num {
+    font-family: var(--titulo);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .urgencia__donde {
+    font-family: var(--texto);
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--gris);
+    text-align: right;
+  }
+
+  /* ── Texto de apertura ── */
+  .intro {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--tinta-2);
+    max-width: 44rem;
+  }
+
+  .intro + .intro {
+    margin-top: 14px;
+  }
+
+  /* ── Grupos de líneas ── */
+  .grupo {
+    margin-top: 34px;
+  }
+
+  .grupo .titulo-seccion {
+    margin-bottom: 4px;
+  }
+
+  .bloque__titulo {
+    margin-top: 20px;
+    font-family: var(--titulo);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #7d5f1c;
+  }
+
+  .lineas {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: start;
+  }
+
+  .linea {
+    padding: 16px 18px 18px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--linea);
+  }
+
+  .linea--rojo {
+    background: var(--rojo-tenue);
+    border-color: rgba(200, 16, 46, 0.22);
+    border-left: 4px solid var(--rojo);
+  }
+
+  .linea--dorado {
+    background: var(--dorado-tenue);
+    border-color: rgba(184, 147, 62, 0.3);
+    border-left: 4px solid var(--dorado);
+  }
+
+  .linea__nombre {
+    font-family: var(--titulo);
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--tinta);
+    line-height: 1.4;
+  }
+
+  .telefonos {
+    display: grid;
+    gap: 8px;
+    margin-top: 11px;
+  }
+
+  .telefono {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--r-full);
+    background: var(--blanco);
+    border: 1px solid var(--linea);
+    color: var(--rojo);
+    font-family: var(--titulo);
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .telefono:active {
+    box-shadow: var(--sombra-sm);
+  }
+
+  @media (hover: hover) {
+    .telefono:hover {
+      box-shadow: var(--sombra-sm);
+    }
+  }
+
+  .telefono__nota {
+    display: block;
+    margin-top: 5px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--gris);
+  }
+
+  .linea__nota {
+    margin-top: 12px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(17, 24, 39, 0.09);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #5c5445;
+  }
+
+  /* ── Cierre ── */
+  .cierre {
+    background: var(--panel);
+    border-top: 1px solid var(--linea);
+    padding-block: 32px 36px;
+    text-align: center;
+  }
+
+  .cierre__titulo {
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .cierre__bajada {
+    margin: 10px 0 20px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--gris);
+  }
+
+  .cierre .btn {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 14.5px;
+  }
+
+  @media (min-width: 520px) {
+    .cabecera {
+      padding-block: 48px 42px;
+      padding-inline: var(--borde);
+    }
+    .cabecera__titulo {
+      font-size: 40px;
+    }
+    .urgencia__botones {
+      grid-template-columns: 1fr 1fr;
+    }
+    .telefonos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      align-items: flex-start;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .cabecera__desc {
+      max-width: 44rem;
+    }
+    .lineas {
+      grid-template-columns: 1fr 1fr;
+    }
+    .cierre__titulo,
+    .cierre__bajada {
+      max-width: 34rem;
+      margin-inline: auto;
+    }
+  }
+</style>
